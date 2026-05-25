@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" type="text/css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier Registration</title>
+</head>
+
+<body>
+
+    <div class="form-page-body">
+
+        <div class="form-card register-card">
+
+            <div class="form-logo">
+                <div class="logo-mark" style="background:linear-gradient(135deg,#f97316,#ea580c);">
+                    &#128221;
+                </div>
+            </div>
+
+            <h1>Courier Registration</h1>
+
+            <p class="form-subtitle">
+                Register as a delivery partner
+            </p>
+
+            {% if error %}
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/courier_register">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="courier_name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="courier_name"
+                            name="courier_name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courier_username">Username</label>
+
+                        <input
+                            type="text"
+                            id="courier_username"
+                            name="courier_username"
+                            placeholder="Choose a username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courier_contact">Contact Number</label>
+
+                        <input
+                            type="text"
+                            id="courier_contact"
+                            name="courier_contact"
+                            placeholder="Enter your contact number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courier_password">Password</label>
+
+                        <input
+                            type="password"
+                            id="courier_password"
+                            name="courier_password"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="courier_address">Address</label>
+
+                        <textarea
+                            id="courier_address"
+                            name="courier_address"
+                            placeholder="Enter your address"
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Register Courier
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+                <p>
+                    Already have an account?
+                    <a href="{{ url_for('auth.courier_login') }}">
+                        Sign In
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

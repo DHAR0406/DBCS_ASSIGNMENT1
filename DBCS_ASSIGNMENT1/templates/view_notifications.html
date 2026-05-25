@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="top-container">
+        <h1>Notifications</h1>
+        <a href="{{ url_for('user_routes.student_dashboard') }}">
+            <button class="nav-back-btn">&#8592; Dashboard</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="section-header">
+            <h2>Your Notifications, {{ session['username'] }}</h2>
+        </div>
+
+        <div class="notification-list">
+            {% if notifications %}
+                {% for notification in notifications %}
+                <div class="notification-item">
+                    <div class="notif-icon">&#128276;</div>
+                    <div>
+                        <div class="notif-text">{{ notification.message }}</div>
+                        {% if notification.created_at %}
+                        <div class="notif-time">{{ notification.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">&#128276;</div>
+                    <p>No new notifications. You'll be alerted when your parcel arrives.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

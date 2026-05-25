@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Records</title>
+
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="top-container">
+
+        <h1>Feedback Records</h1>
+
+        {% if session["role"] == "Staff" %}
+            <a href="{{ url_for('staff.staff_dashboard') }}">
+                <button class="nav-back-btn">&#8592; Back</button>
+            </a>
+
+        {% elif session["role"] == "Courier" %}
+            <a href="{{ url_for('courier_routes.courier') }}">
+                <button class="nav-back-btn">&#8592; Back</button>
+            </a>
+
+        {% elif session["role"] == "Admin" %}
+            <a href="{{ url_for('admin.admin_dashboard') }}">
+                <button class="nav-back-btn">&#8592; Back</button>
+            </a>
+
+        {% else %}
+            <a href="{{ url_for('auth.home') }}">
+                <button class="nav-back-btn">&#8592; Back</button>
+            </a>
+        {% endif %}
+
+    </div>
+
+    <div class="dashboard-layout">
+
+        <div class="section-header">
+            <h2>User Feedback List</h2>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Phone Number</th>
+                            <th>Message</th>
+                            <th>Timestamp</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for feedback in feedbacks %}
+
+                        <tr>
+
+                            <td>{{ feedback.id }}</td>
+
+                            <td>{{ feedback.username }}</td>
+
+                            <td>{{ feedback.phone_number }}</td>
+
+                            <td>{{ feedback.message }}</td>
+
+                            <td>{{ feedback.timestamp }}</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5"
+                                style="text-align:center; color:var(--gray-400); padding:40px;">
+                                No feedback records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

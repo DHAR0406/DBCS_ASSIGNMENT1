@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login</title>
+</head>
+<body>
+<script>
+    if (performance.navigation && performance.navigation.type === 2) { window.location.reload(); }
+</script>
+<div class="form-page-body">
+    <div class="form-card">
+        <div class="form-logo">
+            <div class="logo-mark" style="background:linear-gradient(135deg,#14b8a6,#0f766e);">&#128119;</div>
+        </div>
+        <h1>Staff Login</h1>
+        <p class="form-subtitle">Access parcel and notification management</p>
+
+        {% include '_alert_lockout.html' %}
+
+        <form method="POST" action="{{ url_for('auth.staff_login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="staff_id">Staff ID</label>
+                <input type="text" name="staff_id" id="staff_id" placeholder="e.g. ST01, ST02" required
+                    pattern="^ST\d{2,}$" title="Format: ST followed by 2+ digits (e.g. ST01)"
+                    {% if lockout %}disabled{% endif %}>
+                <small class="field-hint">Format: ST01, ST02, ST03…</small>
+            </div>
+            <div class="form-group">
+                <label for="staff_password">Password</label>
+                <input type="password" name="staff_password" id="staff_password" placeholder="Enter your password"
+                    minlength="6" required {% if lockout %}disabled{% endif %}>
+            </div>
+            <button type="submit" {% if lockout %}disabled{% endif %}>Sign In</button>
+        </form>
+        <div class="form-footer">
+            <p>Don't have an account? <a href="{{ url_for('auth.staff_register') }}">Create Account</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

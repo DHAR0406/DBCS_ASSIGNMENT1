@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier Login</title>
+</head>
+<body>
+<script>
+    if (performance.navigation && performance.navigation.type === 2) { window.location.reload(); }
+</script>
+<div class="form-page-body">
+    <div class="form-card">
+        <div class="form-logo">
+            <div class="logo-mark" style="background:linear-gradient(135deg,#f97316,#ea580c);">&#128666;</div>
+        </div>
+        <h1>Courier Login</h1>
+        <p class="form-subtitle">Access parcel delivery management</p>
+
+        {% include '_alert_lockout.html' %}
+
+        <form method="POST" action="{{ url_for('auth.courier_login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="courier_username">Username</label>
+                <input type="text" id="courier_username" name="courier_username" placeholder="Enter your username"
+                    required {% if lockout %}disabled{% endif %}>
+            </div>
+            <div class="form-group">
+                <label for="courier_password">Password</label>
+                <input type="password" id="courier_password" name="courier_password" placeholder="Enter your password"
+                    minlength="6" required {% if lockout %}disabled{% endif %}>
+            </div>
+            <button type="submit" {% if lockout %}disabled{% endif %}>Sign In</button>
+        </form>
+        <div class="form-footer">
+            <p>Don't have an account? <a href="{{ url_for('auth.courier_register') }}">Create Account</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Collection</title>
+</head>
+<body>
+
+    <div class="top-container">
+        <h1>Collection Records</h1>
+
+        <a href="{{ url_for('admin.admin_dashboard') }}">
+            <button class="nav-back-btn">&#8592; Back</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+
+        <div class="section-header">
+            <h2>Parcel Collection Status</h2>
+        </div>
+
+        <div class="table-card">
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Collection Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for data in collection_data %}
+                        <tr>
+                            <td>{{ data.username }}</td>
+
+                            <td>
+                                <td>{{ data.parcel_id }}</td>
+                                <td>{{ data.username }}</td>
+                                <td>{{ data.collected }}</td>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="2" style="text-align:center; color:var(--gray-400); padding:40px;">
+                                No collection records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

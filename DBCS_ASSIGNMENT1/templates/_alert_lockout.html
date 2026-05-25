@@ -1,0 +1,34 @@
+{# Shared alert + lockout macro — include in every login template #}
+
+{% if lockout %}
+<div class="alert-lockout" id="lockout-banner">
+    <div class="lockout-icon">🔒</div>
+    <div class="lockout-body">
+        <span class="lockout-title">Too many failed attempts</span>
+        <span class="lockout-sub">Please wait <strong id="lockout-timer">{{ seconds }}</strong> seconds before trying again.</span>
+    </div>
+</div>
+<script>
+(function(){
+    var sec = {{ seconds }};
+    var el = document.getElementById('lockout-timer');
+    var banner = document.getElementById('lockout-banner');
+    var btn = document.querySelector('button[type="submit"]');
+    if(btn) btn.disabled = true;
+    var iv = setInterval(function(){
+        sec--;
+        if(el) el.textContent = sec;
+        if(sec <= 0){
+            clearInterval(iv);
+            if(banner) banner.remove();
+            if(btn){ btn.disabled = false; }
+        }
+    }, 1000);
+})();
+</script>
+{% elif error %}
+<div class="alert alert-error">
+    <div class="alert-icon">⚠</div>
+    <div class="alert-msg">{{ error }}</div>
+</div>
+{% endif %}

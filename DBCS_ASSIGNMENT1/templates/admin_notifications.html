@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Notifications</title>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-container">
+        <h1>Notification Records</h1>
+
+        <a href="{{ url_for('admin.admin_dashboard') }}">
+            <button class="nav-back-btn">&#8592; Back</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+
+        <div class="section-header">
+            <h2>All Notifications</h2>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Message</th>
+                            <th>Created At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for notification in notifications %}
+                        <tr>
+
+                            <td>{{ notification.id }}</td>
+
+                            <td>{{ notification.username }}</td>
+
+                            <td>{{ notification.message }}</td>
+
+                            <td>{{ notification.created_at }}</td>
+
+                            <td>
+
+                                <form action="{{ url_for('admin.delete_notification', notification_id=notification.id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this notification?');">
+
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <button type="submit" class="btn-delete">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5"
+                                style="text-align:center; color:var(--gray-400); padding:40px;">
+                                No notifications found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

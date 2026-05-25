@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+<body>
+<script>
+if(!document.cookie.includes("session")){
+    history.pushState(null,null,location.href);
+    window.addEventListener("popstate",function(){
+        history.pushState(null,null,location.href);
+        window.location.replace("/");
+    });
+}
+</script>
+    <div class="top-container">
+        <h1>Admin Dashboard</h1>
+        <a href="{{ url_for('auth.logout') }}">
+            <button class="logout-button">Logout</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="welcome-message" style="padding:0;">
+            <h1>Welcome, <span>{{ username }}</span></h1>
+            <p>Manage the university parcel collection system.</p>
+        </div>
+
+        <div>
+            <div class="section-header">
+                <h2>Management</h2>
+            </div>
+            <div class="action-grid">
+                <a href="{{ url_for('admin.admin_parcels') }}">
+                    <div class="action-card">
+                        <div class="card-icon blue">&#128230;</div>
+                        <div class="card-text">
+                            <div class="card-title">Parcels</div>
+                            <div class="card-sub">View &amp; manage all parcels</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('admin.admin_users') }}">
+                    <div class="action-card">
+                        <div class="card-icon green">&#128100;</div>
+                        <div class="card-text">
+                            <div class="card-title">Users</div>
+                            <div class="card-sub">Registered students</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('admin.admin_staff') }}">
+                    <div class="action-card">
+                        <div class="card-icon purple">&#128119;</div>
+                        <div class="card-text">
+                            <div class="card-title">Staff</div>
+                            <div class="card-sub">Staff accounts</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('admin.admin_couriers') }}">
+                    <div class="action-card">
+                        <div class="card-icon orange">&#128666;</div>
+                        <div class="card-text">
+                            <div class="card-title">Couriers</div>
+                            <div class="card-sub">Delivery partners</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('admin.admin_notifications') }}">
+                    <div class="action-card">
+                        <div class="card-icon teal">&#128276;</div>
+                        <div class="card-text">
+                            <div class="card-title">Notifications</div>
+                            <div class="card-sub">System notifications</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('admin.view_collection') }}">
+                    <div class="action-card">
+                        <div class="card-icon">&#9989;</div>
+                        <div class="card-text">
+                            <div class="card-title">Collection Status</div>
+                            <div class="card-sub">Track collection rates</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('admin.view_feedback') }}">
+                    <div class="action-card">
+                        <div class="card-icon red">&#128172;</div>
+                        <div class="card-text">
+                            <div class="card-title">Feedback</div>
+                            <div class="card-sub">User feedback records</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

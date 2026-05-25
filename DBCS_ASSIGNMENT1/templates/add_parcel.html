@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Parcel</title>
+</head>
+<body>
+    <div class="top-container">
+        <h1>Add Parcel Details</h1>
+    </div>
+
+    <div class="main-content">
+        <form action="{{ url_for('courier_routes.add_parcel') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            {% if error %}
+                <div class="alert alert-error">
+                    <div class="alert-icon">⚠</div>
+                    <div class="alert-msg">{{ error }}</div>
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="parcel_id">Parcel ID</label>
+                <input type="text" name="parcel_id" id="parcel_id"
+                    placeholder="e.g. P01, P02"
+                    pattern="^P\d{2,}$"
+                    title="Format: P followed by 2+ digits (e.g. P01)"
+                    required>
+                <small class="field-hint">Format: P01, P02, P03…</small>
+            </div>
+
+            <div class="form-group">
+                <label for="student_id">Student IC Number</label>
+                <input type="text" name="student_id" id="student_id"
+                    placeholder="e.g. 990101012345"
+                    pattern="\d{12}"
+                    maxlength="12"
+                    title="IC number must be exactly 12 digits"
+                    required>
+                <small class="field-hint">Must be exactly 12 digits</small>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" placeholder="Student username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="student_contact">Student Contact</label>
+                <input type="text" name="student_contact" id="student_contact" placeholder="e.g. 0123456789" required>
+            </div>
+
+            <button class="btn" type="submit">Add Parcel</button>
+        </form>
+
+        <a href="{{ url_for('courier_routes.courier') }}">
+            <button class="btn" style="margin-top:0.5rem;">Back to Dashboard</button>
+        </a>
+    </div>
+</body>
+</html>

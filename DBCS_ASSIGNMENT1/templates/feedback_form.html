@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+</head>
+<body>
+    <div class="top-container">
+        <h2>Submit Feedback</h2>
+    </div>
+
+    <div class="main-content">
+        <form action="{{ url_for('user_routes.submit_feedback') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <h1>Give your feedback about the service!</h1>
+
+            {% if error %}
+                <p style="color: red; text-align: center;">{{ error }}</p>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Phone Number:</label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    name="phone_number" 
+                    required 
+                    minlength="8" 
+                    maxlength="15"
+                    pattern="[0-9+\-\s]{8,15}"
+                    title="Phone number must be 8 to 15 characters and can contain numbers, +, -, and spaces.">
+            </div>
+
+            <div class="form-group">
+                <label>Feedback Message:</label>
+                <textarea 
+                    class="form-control" 
+                    name="message" 
+                    rows="4" 
+                    required 
+                    minlength="5" 
+                    maxlength="500"
+                    title="Feedback must be between 5 and 500 characters."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+
+        <a href="{{ url_for('user_routes.student_dashboard') }}">
+            <button class="btn">Back to Dashboard</button>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+</head>
+
+<body>
+<script>
+// Prevent bfcache from serving this page after logout
+window.addEventListener("pageshow", function(e) {
+    if (e.persisted) {
+        // Page was restored from bfcache — check if still logged in
+        fetch(window.location.href, { method: "HEAD", cache: "no-store" })
+            .then(function(r) {
+                // If server redirected us (302 → login page), reload to follow it
+                if (r.redirected || r.url !== window.location.href) {
+                    window.location.replace(r.url);
+                } else if (r.status === 302 || r.status === 401 || r.status === 403) {
+                    window.location.replace("/");
+                }
+            })
+            .catch(function() { window.location.replace("/"); });
+    }
+});
+// Also push state so back from here sends user forward, not back to login
+history.pushState(null, null, location.href);
+window.addEventListener("popstate", function() {
+    history.pushState(null, null, location.href);
+});
+</script>
+
+    <div class="top-container">
+        <h1>Staff Dashboard</h1>
+
+        <a href="{{ url_for('auth.logout') }}">
+            <button class="logout-button">Logout</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+
+        <div class="welcome-message" style="padding:0;">
+            <h1>Welcome, <span>{{ username }}</span></h1>
+            <p>Manage parcel notifications and student collections.</p>
+        </div>
+
+        <div>
+
+            <div class="section-header">
+                <h2>Staff Management</h2>
+            </div>
+
+            <div class="action-grid">
+
+                <a href="{{ url_for('staff.staff_parcels') }}">
+                    <div class="action-card">
+                        <div class="card-icon blue">&#128230;</div>
+
+                        <div class="card-text">
+                            <div class="card-title">Parcels</div>
+                            <div class="card-sub">View and notify students</div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('admin.view_feedback') }}">
+                    <div class="action-card">
+                        <div class="card-icon red">&#128172;</div>
+
+                        <div class="card-text">
+                            <div class="card-title">Feedback</div>
+                            <div class="card-sub">View student feedback</div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

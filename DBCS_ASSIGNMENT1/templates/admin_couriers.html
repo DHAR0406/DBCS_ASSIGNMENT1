@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Couriers</title>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="top-container">
+        <h1>Courier Records</h1>
+        <a href="{{ url_for('admin.admin_dashboard') }}">
+            <button class="nav-back-btn">&#8592; Back</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="section-header">
+            <h2>Delivery Partners</h2>
+        </div>
+        <div class="table-card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Courier Name</th>
+                            <th>Username</th>
+                            <th>Contact</th>
+                            <th>Address</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for courier in couriers %}
+                        <tr>
+                            <td>{{ courier.id }}</td>
+                            <td>{{ courier.courier_name }}</td>
+                            <td>{{ courier.courier_username }}</td>
+                            <td>{{ courier.courier_contact }}</td>
+                            <td>{{ courier.courier_address }}</td>
+                            <td>
+                                <form action="{{ url_for('admin.delete_courier', courier_id=courier.id) }}" method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this courier?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align:center; color:var(--gray-400); padding:40px;">No couriers found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

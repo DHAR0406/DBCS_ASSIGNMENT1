@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ role }} - View Parcels</title>
+</head>
+
+<body>
+
+    <div class="top-container">
+        <h1>Parcel Management</h1>
+
+        {% if role == "Admin" %}
+            <a href="{{ url_for('admin.admin_dashboard') }}">
+                <button class="nav-back-btn">&#8592; Back</button>
+            </a>
+        {% else %}
+            <a href="{{ url_for('staff.staff_dashboard') }}">
+                <button class="nav-back-btn">&#8592; Back</button>
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-layout">
+
+        <!-- Success or error message shown after sending notification -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="section-header">
+            <h2>All Parcels</h2>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Parcel ID</th>
+                            <th>Student ID</th>
+                            <th>Username</th>
+                            <th>Contact</th>
+                            <th>Courier</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for parcel in parcels %}
+                        <tr>
+
+                            <td>{{ parcel.parcel_id }}</td>
+                            <td>{{ parcel.student_id }}</td>
+                            <td>{{ parcel.username }}</td>
+                            <td>{{ parcel.student_contact }}</td>
+                            <td>{{ parcel.courier_name }}</td>
+
+                            <td>
+                                {% if parcel.collected %}
+                                    <span class="status-pill collected">Collected</span>
+                                {% else %}
+                                    <span class="status-pill pending">Pending</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <form action="{{ url_for('staff.send_notification', parcel_id=parcel.id) }}" method="POST">
+
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <button type="submit" class="btn-primary">
+                                        Send Notification
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="empty-table-message">
+                                No parcels available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

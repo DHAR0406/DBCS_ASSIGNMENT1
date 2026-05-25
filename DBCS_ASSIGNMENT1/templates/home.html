@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Parcel Management System</title>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="form-page-body" style="justify-content:flex-start; padding-top:60px;">
+        <div class="home-header">
+            <div class="logo-badge">
+                <div class="dot"></div>
+                <span>MMU Parcel System</span>
+            </div>
+            <h1>University Parcel<br><em>Management System</em></h1>
+            <p>Select your role to continue</p>
+        </div>
+        <div class="role-grid">
+            <a href="{{ url_for('auth.admin_login') }}">
+                <div class="role-card">
+                    <div class="role-icon purple">&#128737;</div>
+                    <div class="role-label">Admin</div>
+                    <div class="role-desc">System administration &amp; oversight</div>
+                </div>
+            </a>
+            <a href="{{ url_for('auth.user_login') }}">
+                <div class="role-card">
+                    <div class="role-icon blue">&#127891;</div>
+                    <div class="role-label">Student</div>
+                    <div class="role-desc">Track &amp; collect your parcels</div>
+                </div>
+            </a>
+            <a href="{{ url_for('auth.staff_login') }}">
+                <div class="role-card">
+                    <div class="role-icon emerald">&#128119;</div>
+                    <div class="role-label">Staff</div>
+                    <div class="role-desc">Manage parcels &amp; notifications</div>
+                </div>
+            </a>
+            <a href="{{ url_for('auth.courier_login') }}">
+                <div class="role-card">
+                    <div class="role-icon">&#128666;</div>
+                    <div class="role-label">Courier</div>
+                    <div class="role-desc">Add &amp; manage deliveries</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

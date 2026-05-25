@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link href="{{ url_for('static', filename='newmain.css') }}" rel="stylesheet">
+</head>
+<body>
+<script>
+// Prevent bfcache from serving this page after logout
+window.addEventListener("pageshow", function(e) {
+    if (e.persisted) {
+        // Page was restored from bfcache — check if still logged in
+        fetch(window.location.href, { method: "HEAD", cache: "no-store" })
+            .then(function(r) {
+                // If server redirected us (302 → login page), reload to follow it
+                if (r.redirected || r.url !== window.location.href) {
+                    window.location.replace(r.url);
+                } else if (r.status === 302 || r.status === 401 || r.status === 403) {
+                    window.location.replace("/");
+                }
+            })
+            .catch(function() { window.location.replace("/"); });
+    }
+});
+// Also push state so back from here sends user forward, not back to login
+history.pushState(null, null, location.href);
+window.addEventListener("popstate", function() {
+    history.pushState(null, null, location.href);
+});
+</script>
+    <div class="top-container">
+        <h1>Parcel Management System</h1>
+        <a href="{{ url_for('auth.logout') }}">
+            <button class="logout-button">Logout</button>
+        </a>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="welcome-message" style="padding:0;">
+            <h1>Welcome back, <span>{{ session['username'] }}</span> &#128075;</h1>
+            <p>Manage your parcel collections and notifications here.</p>
+        </div>
+
+        <div>
+            <div class="section-header">
+                <h2>Quick Actions</h2>
+            </div>
+            <div class="action-grid">
+                <a href="{{ url_for('user_routes.view_notifications') }}">
+                    <div class="action-card">
+                        <div class="card-icon blue">&#128276;</div>
+                        <div class="card-text">
+                            <div class="card-title">Notifications</div>
+                            <div class="card-sub">View parcel alerts</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('user_routes.collection_page') }}">
+                    <div class="action-card">
+                        <div class="card-icon green">&#128230;</div>
+                        <div class="card-text">
+                            <div class="card-title">Collection</div>
+                            <div class="card-sub">Collect your parcels</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('user_routes.feedback_form') }}">
+                    <div class="action-card">
+                        <div class="card-icon purple">&#128172;</div>
+                        <div class="card-text">
+                            <div class="card-title">Submit Feedback</div>
+                            <div class="card-sub">Share your experience</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

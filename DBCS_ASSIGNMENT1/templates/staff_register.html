@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" type="text/css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Registration</title>
+</head>
+
+<body>
+
+    <div class="form-page-body">
+
+        <div class="form-card register-card">
+
+            <div class="form-logo">
+                <div class="logo-mark" style="background:linear-gradient(135deg,#14b8a6,#0f766e);">
+                    &#128221;
+                </div>
+            </div>
+
+            <h1>Staff Registration</h1>
+            <p class="form-subtitle">
+                Create a new staff management account
+            </p>
+
+            {% if error %}
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="staff_email">Email</label>
+
+                        <input
+                            type="email"
+                            name="staff_email"
+                            id="staff_email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="staff_id">Staff ID</label>
+                        <input
+                            type="text"
+                            name="staff_id"
+                            id="staff_id"
+                            placeholder="e.g. ST01, ST02"
+                            pattern="^ST\d{2,}$"
+                            title="Format: ST followed by 2+ digits (e.g. ST01)"
+                            required
+                        >
+                        <small class="field-hint">Format: ST01, ST02, ST03…</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="staff_name">Full Name</label>
+
+                        <input
+                            type="text"
+                            name="staff_name"
+                            id="staff_name"
+                            placeholder="Enter your full name"
+                            pattern="^[A-Za-z\s'.-]{2,100}$"
+                            title="Name should contain letters, spaces, dots, hyphens, or apostrophes only."
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="staff_contact">Contact Number</label>
+
+                        <input
+                            type="text"
+                            name="staff_contact"
+                            id="staff_contact"
+                            placeholder="Enter your contact number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="staff_password">Password</label>
+
+                        <input
+                            type="password"
+                            name="staff_password"
+                            id="staff_password"
+                            placeholder="Create a secure password"
+                            minlength="6"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Register Staff
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+                <p>
+                    Already have an account?
+                    <a href="{{ url_for('auth.staff_login') }}">
+                        Sign In
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

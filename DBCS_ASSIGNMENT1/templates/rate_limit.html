@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Too Many Requests</title>
+    <link href="/static/newmain.css" rel="stylesheet">
+    <style>
+        body { display:flex; align-items:center; justify-content:center; min-height:100vh; }
+        .rate-card {
+            background:#fff;
+            border-radius:18px;
+            padding:48px 40px;
+            max-width:420px;
+            width:100%;
+            text-align:center;
+            box-shadow:0 8px 32px rgba(0,0,0,.12);
+        }
+        .rate-icon { font-size:3rem; margin-bottom:16px; }
+        .rate-card h2 { font-size:1.4rem; color:#1e293b; margin-bottom:8px; }
+        .rate-card p  { font-size:0.9rem; color:#64748b; line-height:1.6; margin-bottom:24px; }
+        .rate-timer { 
+            display:inline-block; 
+            background:linear-gradient(135deg,#fef3c7,#fde68a);
+            border:1px solid #fbbf24;
+            border-radius:8px;
+            padding:10px 20px;
+            font-size:1rem;
+            font-weight:700;
+            color:#92400e;
+            margin-bottom:28px;
+        }
+        .rate-back {
+            display:inline-block;
+            background:linear-gradient(135deg,#2563eb,#1d4ed8);
+            color:#fff;
+            padding:12px 28px;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:0.9rem;
+            transition:opacity .2s;
+        }
+        .rate-back:hover { opacity:.85; }
+    </style>
+</head>
+<body>
+<div class="rate-card">
+    <div class="rate-icon">🔒</div>
+    <h2>Too Many Attempts</h2>
+    <p>You've made too many login attempts in a short period. For your security, access has been temporarily restricted.</p>
+    <div class="rate-timer">Please wait <span id="rt">60</span> seconds</div><br>
+    <a class="rate-back" href="/">← Return to Home</a>
+</div>
+<script>
+var s = 60;
+var el = document.getElementById('rt');
+var iv = setInterval(function(){
+    s--;
+    el.textContent = s;
+    if(s <= 0){ clearInterval(iv); window.location.href = '/'; }
+}, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="{{ url_for('static', filename='newmain.css') }}" type="text/css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+</head>
+
+<body>
+
+    <div class="form-page-body">
+
+        <div class="form-card register-card">
+
+            <div class="form-logo">
+                <div class="logo-mark" style="background:linear-gradient(135deg,#06b6d4,#2563eb);">
+                    &#128221;
+                </div>
+            </div>
+
+            <h1>Create Account</h1>
+            <p class="form-subtitle">
+                Register to manage parcel notifications and collections
+            </p>
+
+            {% if error %}
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form action="/user_register" method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+
+                        <input 
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+
+                        <input 
+                            type="date"
+                            id="dob"
+                            name="dob"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone_number">Phone Number</label>
+
+                        <input 
+                            type="text"
+                            id="phone_number"
+                            name="phone_number"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+
+                        <input 
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ic_number">IC Number</label>
+                        <input 
+                            type="text"
+                            id="ic_number"
+                            name="ic_number"
+                            placeholder="e.g. 990101012345"
+                            pattern="\d{12}"
+                            maxlength="12"
+                            title="IC number must be exactly 12 digits"
+                            required
+                        >
+                        <small class="field-hint">Must be exactly 12 digits (no dashes), e.g. 990101012345</small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Address</label>
+
+                        <textarea 
+                            id="address"
+                            name="address"
+                            placeholder="Enter your full address"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+
+                        <input 
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input 
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a secure password"
+                            minlength="6"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+                <p>
+                    Already have an account?
+                    <a href="{{ url_for('auth.user_login') }}">
+                        Sign In
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
